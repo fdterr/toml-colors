@@ -1,0 +1,44 @@
+# Sample covering every TOML feature (secrets are fake)
+model = "gpt-6.2-sol"
+model_context_window = 372000
+ratio = 1.5e3
+neg = -42
+hex = 0xDEAD_beef
+big = inf
+enabled = true
+disabled = false
+last_updated = 2026-08-17T16:51:34Z
+day = 2026-08-17
+clock = 07:32:00
+notify = ["/path/to/app", "turn-ended"]  # trailing comment
+nested = [[1, 2], [3, 4]]
+escapes = "tab\there \u00e9 bad\q"
+literal = 'C:\no\escapes'
+multi = """
+line one \n
+line two"""
+site.name = "dotted key"
+"quoted key" = 1
+
+[features]
+hooks = true
+
+[marketplaces.openai-bundled]
+source_type = "local"
+
+[plugins."github@openai-curated"]
+enabled = true
+
+[mcp_servers.postgres_local]
+args = [
+  "-y",
+  "postgresql://user:fake-password@127.0.0.1/db",
+]
+inline = { a = 1, b = "two", c.d = true }
+
+[[skills.config]]
+name = "github:gh-fix-ci"
+enabled = false
+
+[[skills.config]]
+name = "github:yeet"
